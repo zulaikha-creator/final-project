@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mehran University Portal - Multi-Page</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1e3a8a', // dark blue-900
+                        'primary-purple': '#4c1d95', // dark purple-900
+                        'accent-purple': '#a78bfa', // purple-400
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-gradient': 'linear-gradient(135deg, #1e3a8a 0%, #4c1d95 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for professional feel and ensuring gradient text */
+        .gradient-text {
+            background-image: linear-gradient(to right, #3b82f6, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        /* Style for content pages - hidden by default, shown by JS */
+        .content-page {
+            display: none;
+            min-height: 50vh; /* Simple min height to prevent header/footer collision on short pages */
+            padding-top: 80px; /* Account for sticky header height */
+        }
+        /* Override content-page padding for the home page sections */
+        #page-home {
+            padding-top: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+    <!-- Header & Navigation (Always Visible) -->
+    <header class="sticky top-0 z-50 shadow-lg bg-hero-gradient">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo/Branding -->
+                <a href="#page-home" class="flex items-center text-white text-3xl font-extrabold tracking-tight">
+                    Mehran<span class="text-accent-purple">Uni</span>
+                </a>
+
+                <!-- Desktop Menu: Links now use hash-based IDs for routing -->
+                <div class="hidden md:flex space-x-6 lg:space-x-8 text-sm">
+                    <a href="#page-home" class="nav-link text-gray-200 hover:text-white transition duration-300 px-1 py-2 rounded-lg">Home</a>
+                    <a href="#page-departments-hub" class="nav-link text-gray-200 hover:text-white transition duration-300 px-1 py-2 rounded-lg">Departments</a>
+                    <a href="#page-admissions" class="nav-link text-gray-200 hover:text-white transition duration-300 px-1 py-2 rounded-lg">Admissions</a>
+                    <a href="#page-faculty" class="nav-link text-gray-200 hover:text-white transition duration-300 px-1 py-2 rounded-lg">Faculty</a>
+                    <a href="#page-about" class="nav-link text-gray-200 hover:text-white transition duration-300 px-1 py-2 rounded-lg">About</a>
+                    <a href="#page-contact" class="nav-link text-gray-200 hover:text-white transition duration-300 px-1 py-2 rounded-lg">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button (Hamburger) -->
+                <button id="mobile-menu-button" type="button" class="md:hidden p-2 text-gray-200 hover:text-white transition duration-300 rounded-lg focus:outline-none" aria-controls="mobile-menu" aria-expanded="false">
+                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div class="md:hidden transition-all duration-300 max-h-0 overflow-hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <a href="#page-home" class="nav-link text-gray-200 hover:bg-primary-purple hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#page-departments-hub" class="nav-link text-gray-200 hover:bg-primary-purple hover:text-white block px-3 py-2 rounded-md text-base font-medium">Departments</a>
+                <a href="#page-admissions" class="nav-link text-gray-200 hover:bg-primary-purple hover:text-white block px-3 py-2 rounded-md text-base font-medium">Admissions</a>
+                <a href="#page-faculty" class="nav-link text-gray-200 hover:bg-primary-purple hover:text-white block px-3 py-2 rounded-md text-base font-medium">Faculty</a>
+                <a href="#page-about" class="nav-link text-gray-200 hover:bg-primary-purple hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#page-contact" class="nav-link text-gray-200 hover:bg-primary-purple hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER: Pages are defined here -->
+    <main>
+
+        <!-- 1. Home Page - Expanded Content -->
+        <div id="page-home" class="content-page bg-gray-50">
+
+            <!-- Hero Section (Gradient Background) -->
+            <div class="bg-hero-gradient pt-16 pb-24">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 class="text-5xl sm:text-7xl font-extrabold text-white mb-4 leading-tight">
+                        Mehran University: <span class="text-accent-purple">Engineering Excellence</span>
+                    </h1>
+                    <p class="text-xl sm:text-2xl text-gray-200 mb-10 max-w-4xl mx-auto">
+                        Discover the leading institution for technical education, committed to shaping future engineers and innovators.
+                    </p>
+                    <a href="#page-admissions" class="inline-block px-10 py-4 bg-accent-purple text-white text-lg font-semibold rounded-full shadow-xl hover:bg-purple-600 transition duration-300 transform hover:scale-105">
+                        Apply for Entry Test
+                    </a>
+                </div>
+            </div>
+
+            <!-- Key Features / Value Proposition Section -->
+            <section class="py-16 -mt-16 relative z-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-white rounded-3xl shadow-2xl p-8 lg:p-12 border-t-8 border-primary-blue/70">
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-center mb-12 gradient-text">Why Choose Mehran University?</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                            
+                            <div class="p-4">
+                                <svg class="w-12 h-12 mx-auto text-primary-blue mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 17h10a2 2 0 002-2V9a2 2 0 00-2-2H7a2 2 0 00-2 2v6a2 2 0 002 2z"></path></svg>
+                                <h3 class="text-xl font-semibold text-gray-900 mb-2">Accredited Programs</h3>
+                                <p class="text-gray-600 text-sm">All major departments are accredited by the PEC (Pakistan Engineering Council), ensuring global standards.</p>
+                            </div>
+
+                            <div class="p-4">
+                                <svg class="w-12 h-12 mx-auto text-primary-blue mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m-9-9a9 9 0 019-9m0 18a9 9 0 009-9m-9 9C5.373 21 3 18.627 3 16s2.373-5 5-5m13.064 6c1.26 0 2.373 0.82 2.766 2.05L21 21m-6-10v5m-3-1v5m-3-3v5"></path></svg>
+                                <h3 class="text-xl font-semibold text-gray-900 mb-2">Pioneering Research</h3>
+                                <p class="text-gray-600 text-sm">Active research centers focused on Water Management, Renewable Energy, and Artificial Intelligence.</p>
+                            </div>
+
+                            <div class="p-4">
+                                <svg class="w-12 h-12 mx-auto text-primary-blue mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.204 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.523 5.796 18 7.5 18s3.332 0.477 4.5 1.253m0-13C13.168 5.477 14.796 5 16.5 5s3.332 0.477 4.5 1.253v13C19.832 18.523 18.204 18 16.5 18s-3.332 0.477-4.5 1.253"></path></svg>
+                                <h3 class="text-xl font-semibold text-gray-900 mb-2">Vibrant Campus Life</h3>
+                                <p class="text-gray-600 text-sm">Engage in 20+ student societies, from robotics and coding to literary and sports clubs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Latest News and Events Section -->
+            <section class="py-16 bg-gray-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-center mb-4 text-primary-blue">Latest News & Updates</h2>
+                    <p class="text-xl text-center text-gray-500 mb-12 max-w-4xl mx-auto">Stay informed about campus achievements, upcoming events, and important announcements.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        
+                        <!-- News Card 1 -->
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 hover:shadow-2xl">
+                            <div class="p-6">
+                                <span class="inline-block bg-accent-purple/20 text-accent-purple text-xs font-semibold px-3 py-1 rounded-full mb-3">Academic</span>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">New Robotics Lab Inaugurated</h3>
+                                <p class="text-gray-600 text-sm mb-4">The Department of Computer Systems Engineering opened its state-of-the-art Robotics and Automation Lab on Oct 25th, enhancing student practical exposure.</p>
+                                <a href="#" class="text-sm font-medium text-primary-blue hover:text-accent-purple transition duration-200">Read More &rarr;</a>
+                            </div>
+                        </div>
+
+                        <!-- News Card 2 -->
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 hover:shadow-2xl">
+                            <div class="p-6">
+                                <span class="inline-block bg-primary-blue/20 text-primary-blue text-xs font-semibold px-3 py-1 rounded-full mb-3">Event</span>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Annual Engineering Symposium</h3>
+                                <p class="text-gray-600 text-sm mb-4">Join us for the 15th Annual Engineering Symposium on Nov 15-17. Keynote speakers will focus on sustainable infrastructure.</p>
+                                <a href="#" class="text-sm font-medium text-primary-blue hover:text-accent-purple transition duration-200">View Schedule &rarr;</a>
+                            </div>
+                        </div>
+
+                        <!-- News Card 3 -->
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 hover:shadow-2xl">
+                            <div class="p-6">
+                                <span class="inline-block bg-accent-purple/20 text-accent-purple text-xs font-semibold px-3 py-1 rounded-full mb-3">Student Life</span>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Mehran Cricket Team Wins Title</h3>
+                                <p class="text-gray-600 text-sm mb-4">Congratulations to the Mehran Cricket Team for securing the National University Sports Championship for the second year running!</p>
+                                <a href="#" class="text-sm font-medium text-primary-blue hover:text-accent-purple transition duration-200">See Photos &rarr;</a>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="text-center mt-12">
+                         <a href="#" class="inline-block px-8 py-3 border border-primary-blue text-primary-blue text-lg font-semibold rounded-full hover:bg-primary-blue hover:text-white transition duration-300">
+                            View All News
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Final Call to Action Section -->
+            <section class="py-20 bg-primary-blue/90">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+                    <h2 class="text-4xl font-extrabold mb-4">Ready to Build Your Future?</h2>
+                    <p class="text-xl text-gray-200 mb-8 max-w-3xl mx-auto">
+                        Take the first step towards a rewarding engineering career. Applications for the next intake are now open.
+                    </p>
+                    <a href="#page-admissions" class="inline-block px-12 py-4 bg-accent-purple text-white text-xl font-bold rounded-full shadow-2xl hover:bg-purple-600 transition duration-300 transform hover:scale-105">
+                        Start Your Application Today
+                    </a>
+                </div>
+            </section>
+
+        </div>
+        
+        <!-- 2. Departments Hub Page -->
+        <div id="page-departments-hub" class="content-page bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-center mb-4 gradient-text">Academic Departments</h2>
+                <p class="text-xl text-center text-gray-500 mb-16 max-w-4xl mx-auto">Mehran University offers six world-class engineering programs, each designed to meet the demands of a rapidly evolving industry.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Dept Card Civil Engineering -->
+                    <a href="#page-civil-engineering" class="bg-gray-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-b-4 border-primary-blue transform hover:scale-[1.02]">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-900">Civil Engineering</h3>
+                        <p class="text-gray-600">Building the foundations of the future world.</p>
+                    </a>
+                    <!-- Dept Card Software Engineering -->
+                    <a href="#page-software-engineering" class="bg-gray-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-b-4 border-accent-purple transform hover:scale-[1.02]">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-900">Software Engineering</h3>
+                        <p class="text-gray-600">Developing scalable, reliable software systems.</p>
+                    </a>
+                    <!-- Dept Card Computer Systems Engineering -->
+                    <a href="#page-computer-systems-engineering" class="bg-gray-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-b-4 border-primary-blue transform hover:scale-[1.02]">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-900">Computer Systems Engineering</h3>
+                        <p class="text-gray-600">The intersection of hardware, software, and networking.</p>
+                    </a>
+                    <!-- Dept Card Textile Engineering -->
+                    <a href="#page-textile-engineering" class="bg-gray-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-b-4 border-accent-purple transform hover:scale-[1.02]">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-900">Textile Engineering</h3>
+                        <p class="text-gray-600">Innovating in materials science and textile production.</p>
+                    </a>
+                    <!-- Dept Card Mechanical Engineering -->
+                    <a href="#page-mechanical-engineering" class="bg-gray-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-b-4 border-primary-blue transform hover:scale-[1.02]">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-900">Mechanical Engineering</h3>
+                        <p class="text-gray-600">Designing and manufacturing the machines that move the world.</p>
+                    </a>
+                    <!-- Dept Card Electrical Engineering -->
+                    <a href="#page-electrical-engineering" class="bg-gray-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-b-4 border-accent-purple transform hover:scale-[1.02]">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-900">Electrical Engineering</h3>
+                        <p class="text-gray-600">Powering the modern world through circuits and energy systems.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2.1. Civil Engineering Page -->
+        <div id="page-civil-engineering" class="content-page bg-primary-blue/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <a href="#page-departments-hub" class="text-sm text-gray-500 hover:text-primary-blue mb-4 block">&larr; Back to Departments</a>
+                <h3 class="text-4xl font-extrabold mb-8 text-primary-blue text-center">Department of Civil Engineering</h3>
+                <div class="lg:flex lg:space-x-12">
+                    <div class="lg:w-2/3">
+                        <p class="text-lg text-gray-700 mb-6">
+                            The **Civil Engineering** program at Mehran University focuses on planning, designing, constructing, and maintaining infrastructure, including roads, bridges, canals, dams, and buildings. Our curriculum emphasizes structural analysis, geotechnical engineering, and water resource management. Students gain hands-on experience through laboratory work and real-world field projects, preparing them to be stewards of sustainable development and urban planning.
+                        </p>
+                        <p class="text-md text-gray-600 mb-6 border-l-4 border-accent-purple pl-4 italic">
+                            Civil Engineers are the unsung heroes who ensure the structural integrity and functionality of modern society. Our graduates go on to lead major development projects both nationally and internationally.
+                        </p>
+                        <a href="#page-admissions" class="inline-flex items-center text-accent-purple font-semibold hover:text-primary-purple transition duration-200">
+                            View Course Details &rarr;
+                        </a>
+                    </div>
+                    <div class="lg:w-1/3 mt-8 lg:mt-0 p-6 bg-white rounded-xl shadow-xl border-l-4 border-primary-blue">
+                        <h4 class="text-2xl font-bold text-gray-900 mb-4">Key Focus Areas</h4>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-center"><span class="w-2 h-2 bg-primary-blue rounded-full mr-3"></span> Structural Design & Analysis</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-primary-blue rounded-full mr-3"></span> Transportation Systems</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-primary-blue rounded-full mr-3"></span> Water Resources & Irrigation</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-primary-blue rounded-full mr-3"></span> Geotechnical Engineering</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2.2. Software Engineering Page -->
+        <div id="page-software-engineering" class="content-page bg-primary-purple/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <a href="#page-departments-hub" class="text-sm text-gray-500 hover:text-primary-purple mb-4 block">&larr; Back to Departments</a>
+                <h3 class="text-4xl font-extrabold mb-8 text-primary-purple text-center">Department of Software Engineering</h3>
+                <div class="lg:flex lg:space-x-12 flex-row-reverse">
+                    <div class="lg:w-2/3">
+                        <p class="text-lg text-gray-700 mb-6">
+                            The **Software Engineering** department trains students in the systematic design, development, and maintenance of high-quality, scalable software systems. We cover the entire software development lifecycle, from requirements analysis to secure deployment. Special focus is given to modern practices such as **Agile, DevOps, cloud computing (AWS, Azure), and advanced cybersecurity**. Our state-of-the-art labs provide practical experience in developing enterprise-level applications.
+                        </p>
+                        <p class="text-md text-gray-600 mb-6 border-l-4 border-primary-blue pl-4 italic">
+                            Join the fastest-growing field in the world. Our curriculum is designed to prepare you for high-impact roles as a Software Architect, Data Engineer, or Full-Stack Developer.
+                        </p>
+                        <a href="#page-admissions" class="inline-flex items-center text-accent-purple font-semibold hover:text-primary-blue transition duration-200">
+                            Apply Now &rarr;
+                        </a>
+                    </div>
+                    <div class="lg:w-1/3 mt-8 lg:mt-0 p-6 bg-white rounded-xl shadow-xl border-l-4 border-accent-purple">
+                        <h4 class="text-2xl font-bold text-gray-900 mb-4">Core Competencies</h4>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-center"><span class="w-2 h-2 bg-accent-purple rounded-full mr-3"></span> Software Architecture & Design Patterns</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-accent-purple rounded-full mr-3"></span> Data Structures and Algorithms</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-accent-purple rounded-full mr-3"></span> Web and Mobile Development</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-accent-purple rounded-full mr-3"></span> Software Quality Assurance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2.3. Computer Systems Engineering Page -->
+        <div id="page-computer-systems-engineering" class="content-page bg-primary-blue/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <a href="#page-departments-hub" class="text-sm text-gray-500 hover:text-primary-blue mb-4 block">&larr; Back to Departments</a>
+                <h3 class="text-4xl font-extrabold mb-8 text-primary-blue text-center">Department of Computer Systems Engineering</h3>
+                <div class="lg:flex lg:space-x-12">
+                    <div class="lg:w-2/3">
+                        <p class="text-lg text-gray-700 mb-6">
+                            **Computer Systems Engineering** bridges the gap between electrical engineering and computer science. Students learn to design, implement, and manage complex systems that integrate hardware and software components, such as **embedded systems, Internet of Things (IoT) devices, and advanced computer networks**. Our program emphasizes low-level programming, digital logic design, and real-time operating systems, enabling graduates to innovate in automation and robotics.
+                        </p>
+                        <p class="text-md text-gray-600 mb-6 border-l-4 border-accent-purple pl-4 italic">
+                            If you are passionate about how devices talk to each other and controlling the physical world with digital logic, this is the field for you. You will master both hardware (PCB design) and firmware.
+                        </p>
+                        <a href="#page-admissions" class="inline-flex items-center text-accent-purple font-semibold hover:text-primary-purple transition duration-200">
+                            View Faculty Research &rarr;
+                        </a>
+                    </div>
+                    <div class="lg:w-1/3 mt-8 lg:mt-0 p-6 bg-white rounded-xl shadow-xl border-l-4 border-primary-blue">
+                        <h4 class="text-2xl font-bold text-gray-900 mb-4">Program Highlights</h4>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-center"><span class="w-2 h-2 bg-primary-blue rounded-full mr-3"></span> Embedded Systems & Microcontrollers</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-primary-blue rounded-full mr-3"></span> VLSI and Digital Logic Design</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-primary-blue rounded-full mr-3"></span> Real-Time Operating Systems</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-primary-blue rounded-full mr-3"></span> Computer Architecture</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2.4. Textile Engineering Page -->
+        <div id="page-textile-engineering" class="content-page bg-primary-purple/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <a href="#page-departments-hub" class="text-sm text-gray-500 hover:text-primary-purple mb-4 block">&larr; Back to Departments</a>
+                <h3 class="text-4xl font-extrabold mb-8 text-primary-purple text-center">Department of Textile Engineering</h3>
+                <div class="lg:flex lg:space-x-12 flex-row-reverse">
+                    <div class="lg:w-2/3">
+                        <p class="text-lg text-gray-700 mb-6">
+                            **Textile Engineering** blends chemistry, physics, and mechanical principles to study the production, properties, and applications of fibers, yarns, and fabrics. We focus heavily on modern, **sustainable manufacturing processes**, including waterless dyeing and recycling technologies. Key specialization areas include **Technical Textiles** (for medical, defense, or aerospace use) and advanced garment technology. The department maintains strong links with the largest textile industries in the region.
+                        </p>
+                        <p class="text-md text-gray-600 mb-6 border-l-4 border-primary-blue pl-4 italic">
+                            From smart wearable fabrics to high-performance composites, Textile Engineering is rapidly evolving. We train professionals ready to lead process optimization and sustainable innovation.
+                        </p>
+                        <a href="#page-admissions" class="inline-flex items-center text-accent-purple font-semibold hover:text-primary-blue transition duration-200">
+                            Explore Labs & Facilities &rarr;
+                        </a>
+                    </div>
+                    <div class="lg:w-1/3 mt-8 lg:mt-0 p-6 bg-white rounded-xl shadow-xl border-l-4 border-accent-purple">
+                        <h4 class="text-2xl font-bold text-gray-900 mb-4">Industry Focus</h4>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-center"><span class="w-2 h-2 bg-accent-purple rounded-full mr-3"></span> Wet Processing & Sustainable Dyeing</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-accent-purple rounded-full mr-3"></span> Spinning and Weaving Technology</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-accent-purple rounded-full mr-3"></span> Technical Textile Development</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-accent-purple rounded-full mr-3"></span> Supply Chain Management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2.5. Mechanical Engineering Page -->
+        <div id="page-mechanical-engineering" class="content-page bg-primary-blue/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <a href="#page-departments-hub" class="text-sm text-gray-500 hover:text-primary-blue mb-4 block">&larr; Back to Departments</a>
+                <h3 class="text-4xl font-extrabold mb-8 text-primary-blue text-center">Department of Mechanical Engineering</h3>
+                <div class="lg:flex lg:space-x-12">
+                    <div class="lg:w-2/3">
+                        <p class="text-lg text-gray-700 mb-6">
+                            **Mechanical Engineering** is often called the 'mother of all engineering' disciplines. Our program provides a broad foundation in **thermal sciences, dynamics, materials, and manufacturing processes**. Students gain expertise in **CAD/CAM, fluid mechanics, and thermodynamics**, enabling them to design and analyze everything from energy systems and aerospace components to industrial machinery and robotics. Our focus on practical design projects ensures job readiness.
+                        </p>
+                        <p class="text-md text-gray-600 mb-6 border-l-4 border-accent-purple pl-4 italic">
+                            Mechanical engineers create the machines that power the modern world. Our graduates are highly sought after in the energy, automotive, and manufacturing sectors.
+                        </p>
+                        <a href="#page-admissions" class="inline-flex items-center text-accent-purple font-semibold hover:text-primary-purple transition duration-200">
+                            Program Requirements &rarr;
+                        </a>
+                    </div>
+                    <div class="lg:w-1/3 mt-8 lg:mt-0 p-6 bg-white rounded-xl shadow-xl border-l-4 border-primary-blue">
+                        <h4 class="text-2xl font-bold text-gray-900 mb-4">Core Disciplines</h4>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-center"><span class="w-2 h-2 bg-primary-blue rounded-full mr-3"></span> Advanced Thermodynamics & Heat Transfer</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-primary-blue rounded-full mr-3"></span> Robotics and Mechatronics</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-primary-blue rounded-full mr-3"></span> Finite Element Analysis (FEA)</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-primary-blue rounded-full mr-3"></span> Production and Industrial Engineering</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2.6. Electrical Engineering Page -->
+        <div id="page-electrical-engineering" class="content-page bg-primary-purple/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <a href="#page-departments-hub" class="text-sm text-gray-500 hover:text-primary-purple mb-4 block">&larr; Back to Departments</a>
+                <h3 class="text-4xl font-extrabold mb-8 text-primary-purple text-center">Department of Electrical Engineering</h3>
+                <div class="lg:flex lg:space-x-12 flex-row-reverse">
+                    <div class="lg:w-2/3">
+                        <p class="text-lg text-gray-700 mb-6">
+                            The **Electrical Engineering** program focuses on the study and application of electricity, electronics, and electromagnetism. Key areas include **sustainable power generation, smart grid technologies, complex control systems, and microelectronics design**. Our curriculum combines theoretical knowledge with practical skills in high-voltage engineering and embedded processor programming, preparing students for the dynamic energy and telecommunications sectors.
+                        </p>
+                        <p class="text-md text-gray-600 mb-6 border-l-4 border-primary-blue pl-4 italic">
+                            Electrical engineers are literally powering the future, designing the systems that keep our world connected and running efficiently. Opportunities range from chip design to utility-scale renewable projects.
+                        </p>
+                        <a href="#page-admissions" class="inline-flex items-center text-accent-purple font-semibold hover:text-primary-blue transition duration-200">
+                            Talk to an Advisor &rarr;
+                        </a>
+                    </div>
+                    <div class="lg:w-1/3 mt-8 lg:mt-0 p-6 bg-white rounded-xl shadow-xl border-l-4 border-accent-purple">
+                        <h4 class="text-2xl font-bold text-gray-900 mb-4">Specializations</h4>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-center"><span class="w-2 h-2 bg-accent-purple rounded-full mr-3"></span> Power Systems & Smart Grids</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-accent-purple rounded-full mr-3"></span> Control & Automation Systems</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-accent-purple rounded-full mr-3"></span> Signal Processing & Communications</li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-accent-purple rounded-full mr-3"></span> Electronic Circuit Design</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Admissions Page -->
+        <div id="page-admissions" class="content-page bg-primary-blue/90">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-center mb-4 text-white">Admissions: Your Path to Mehran University</h2>
+                <p class="text-xl text-center text-gray-200 mb-12 max-w-4xl mx-auto">The application process for our engineering programs is competitive and merit-based. Find key deadlines and resources below.</p>
+
+                <div class="bg-white rounded-2xl shadow-2xl p-8 lg:p-12 max-w-3xl mx-auto">
+                    <form action="#" method="POST" class="space-y-6">
+                        <div class="text-center text-sm text-gray-600">
+                            <p class="font-bold text-base text-primary-purple">Important Dates</p>
+                            <p>Application Deadline: <span class="font-semibold">August 15th</span></p>
+                            <p>Entrance Test Date: <span class="font-semibold">September 10th</span></p>
+                        </div>
+                        <hr class="border-gray-200">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                            <input type="text" name="name" id="name" required class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 focus:ring-accent-purple focus:border-accent-purple">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                            <input type="email" name="email" id="email" required class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 focus:ring-accent-purple focus:border-accent-purple">
+                        </div>
+                        <div>
+                            <label for="program" class="block text-sm font-medium text-gray-700">Intended Department</label>
+                            <select id="program" name="program" required class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 focus:ring-accent-purple focus:border-accent-purple bg-white">
+                                <option value="">-- Select Department --</option>
+                                <option>Civil Engineering</option>
+                                <option>Software Engineering</option>
+                                <option>Computer Systems Engineering</option>
+                                <option>Textile Engineering</option>
+                                <option>Mechanical Engineering</option>
+                                <option>Electrical Engineering</option>
+                            </select>
+                        </div>
+                        <div>
+                            <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-full shadow-lg text-lg font-medium text-white bg-accent-purple hover:bg-purple-600 transition duration-300 transform hover:scale-[1.02]">
+                                Apply Now & Start Process
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Faculty Page -->
+        <div id="page-faculty" class="content-page bg-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-center mb-4 gradient-text">Our Esteemed Engineering Faculty</h2>
+                <p class="text-xl text-center text-gray-500 mb-16 max-w-4xl mx-auto">Our highly qualified faculty members are renowned researchers and experienced engineers dedicated to student mentorship and pioneering research.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Faculty Card 1 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden text-center transition duration-300 hover:shadow-xl">
+                        <img src="https://placehold.co/400x400/1e3a8a/ffffff?text=Dr+Azhar" alt="Faculty member" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-900">Dr. Azhar Khan</h3>
+                            <p class="text-sm text-accent-purple">Professor, Civil Engineering</p>
+                            <p class="text-sm text-gray-500 mt-2">Specializes in Geotechnical & Foundation Engineering.</p>
+                        </div>
+                    </div>
+                    <!-- Faculty Card 2 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden text-center transition duration-300 hover:shadow-xl">
+                        <img src="https://placehold.co/400x400/4c1d95/ffffff?text=Prof+Sidra" alt="Faculty member" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-900">Prof. Sidra Malik</h3>
+                            <p class="text-sm text-accent-purple">Associate Professor, Software Engineering</p>
+                            <p class="text-sm text-gray-500 mt-2">Leads research in Distributed Systems and Cloud Architecture.</p>
+                        </div>
+                    </div>
+                    <!-- Faculty Card 3 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden text-center transition duration-300 hover:shadow-xl">
+                        <img src="https://placehold.co/400x400/1e3a8a/ffffff?text=Dr+Faisal" alt="Faculty member" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-900">Dr. Faisal Qureshi</h3>
+                            <p class="text-sm text-accent-purple">Head of Department, Electrical Engineering</p>
+                            <p class="text-sm text-gray-500 mt-2">Expert in Renewable Energy Systems and Power Electronics.</p>
+                        </div>
+                    </div>
+                    <!-- Faculty Card 4 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden text-center transition duration-300 hover:shadow-xl">
+                        <img src="https://placehold.co/400x400/4c1d95/ffffff?text=Prof+Samina" alt="Faculty member" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-900">Prof. Samina Javed</h3>
+                            <p class="text-sm text-accent-purple">Assistant Professor, Textile Engineering</p>
+                            <p class="text-sm text-gray-500 mt-2">Focuses on sustainable dyeing and finishing processes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. About Page -->
+        <div id="page-about" class="content-page bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-center mb-4 gradient-text">Mehran University: A History of Innovation</h2>
+                <div class="lg:flex lg:items-center lg:space-x-12 mt-16">
+                    <div class="lg:w-1/2">
+                        <h3 class="text-3xl font-bold mb-4 text-primary-blue">Committed to Technical Education</h3>
+                        <p class="text-lg text-gray-600 mb-6">
+                            Established with a vision to be a center of excellence in engineering and technology, Mehran University has served as a cornerstone of technical education in the region for decades. Our commitment lies in producing engineers who are technically competent, ethically sound, and globally competitive. We continually update our curriculum to match the fast pace of industrial advancement.
+                        </p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <svg class="flex-shrink-0 w-6 h-6 text-accent-purple mt-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                                <span class="ml-3 text-gray-700 font-semibold">Industry Partnerships:</span> Strong collaborations with key engineering sectors.
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="flex-shrink-0 w-6 h-6 text-accent-purple mt-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                                <span class="ml-3 text-gray-700 font-semibold">Research Focus:</span> Dedicated centers for advanced engineering research.
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="lg:w-1/2 mt-10 lg:mt-0">
+                        <div class="bg-gray-100 p-8 rounded-2xl shadow-xl border-l-8 border-accent-purple">
+                            <p class="text-2xl italic text-gray-700 font-medium">
+                                "The essence of engineering is not merely building, but building solutions that are resilient, efficient, and sustainable for the community."
+                            </p>
+                            <p class="mt-4 text-right text-lg font-semibold text-primary-blue">- Vice Chancellor Dr. Naveed Abbasi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Contact Page -->
+        <div id="page-contact" class="content-page bg-primary-purple/95">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-center mb-4 text-white">Contact Mehran University</h2>
+                <p class="text-xl text-center text-gray-200 mb-12 max-w-4xl mx-auto">Reach out to the appropriate office below for specialized assistance.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 text-white">
+                    <!-- Contact Card 1 -->
+                    <div class="bg-primary-blue/70 p-6 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-3">Registrar Office</h3>
+                        <p class="text-gray-200">For academic records, degrees, and general administration.</p>
+                        <div class="mt-4 space-y-2 text-sm">
+                            <p>Email: <a href="mailto:registrar@muet.edu.pk" class="hover:underline">registrar@muet.edu.pk</a></p>
+                            <p>Phone: +92 (22) 123-4567</p>
+                            <p>Location: Central Administrative Block</p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Card 2 -->
+                    <div class="bg-primary-blue/70 p-6 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-3">Admissions Office</h3>
+                        <p class="text-gray-200">Questions about entry requirements, tests, and merit lists.</p>
+                        <div class="mt-4 space-y-2 text-sm">
+                            <p>Email: <a href="mailto:admissions@muet.edu.pk" class="hover:underline">admissions@muet.edu.pk</a></p>
+                            <p>Phone: +92 (22) 987-6543</p>
+                            <p>Hours: Mon-Fri, 9am - 3pm PST</p>
+                        </div>
+                    </div>
+
+                    <!-- Map/Location Placeholder -->
+                    <div class="bg-gray-200 p-6 rounded-xl shadow-lg col-span-1 lg:col-span-1">
+                        <h3 class="text-2xl font-bold mb-3 text-gray-800">Our Main Campus</h3>
+                        <div class="h-48 bg-primary-blue/30 rounded-lg flex items-center justify-center">
+                            <p class="text-gray-600 font-semibold">Jamshoro, Sindh, Pakistan</p>
+                        </div>
+                        <p class="text-gray-700 mt-2 text-sm">Mehran University of Engineering & Technology, Jamshoro</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer (Always Visible) -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Column 1: Logo and Copyright -->
+                <div>
+                    <h3 class="text-2xl font-extrabold tracking-tight mb-4">Mehran<span class="text-accent-purple">Uni</span></h3>
+                    <p class="text-sm text-gray-400">&copy; 2025 Mehran University. All rights reserved.</p>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 border-b border-accent-purple/50 pb-1">Departments</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#page-civil-engineering" class="hover:text-accent-purple transition duration-200">Civil Engineering</a></li>
+                        <li><a href="#page-software-engineering" class="hover:text-accent-purple transition duration-200">Software Engineering</a></li>
+                        <li><a href="#page-mechanical-engineering" class="hover:text-accent-purple transition duration-200">Mechanical Engineering</a></li>
+                        <li><a href="#page-electrical-engineering" class="hover:text-accent-purple transition duration-200">Electrical Engineering</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Resources -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 border-b border-accent-purple/50 pb-1">Student Resources</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-accent-purple transition duration-200">Academic Calendar</a></li>
+                        <li><a href="#" class="hover:text-accent-purple transition duration-200">Campus Map</a></li>
+                        <li><a href="#" class="hover:text-accent-purple transition duration-200">Career Services</a></li>
+                        <li><a href="#" class="hover:text-accent-purple transition duration-200">Financial Aid</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Social -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 border-b border-accent-purple/50 pb-1">Connect</h4>
+                    <div class="flex space-x-4">
+                        <!-- Placeholder Icons -->
+                        <a href="#" class="text-gray-400 hover:text-accent-purple transition duration-200" aria-label="Facebook">
+                            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.5 0-3 3-3h1V3h-3c-3.8 0-5 2.2-5 6v3.5H7v4h2v7h4v-7z"/></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-accent-purple transition duration-200" aria-label="X / Twitter">
+                            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M22 6c0-2.2-1.8-4-4-4-1.8 0-3.3 1.2-3.8 3-1.6 0-3.2 0-4.8 0-0.5-1.8-2-3-3.8-3-2.2 0-4 1.8-4 4 0 1.9 1.4 3.4 3.3 3.8 0 0.8 0 1.6 0 2.4 0 0.2 0 0.4 0 0.6C3.9 13 2 15.3 2 18c0 3.3 2.7 6 6 6 2.3 0 4.4-1.3 5.5-3.3 0.2 0 0.4 0 0.6 0 1.1 2 3.2 3.3 5.5 3.3 3.3 0 6-2.7 6-6 0-2.7-1.9-5-4.4-5.7 0-0.2 0-0.4 0-0.6zM6 8c-1.1 0-2-0.9-2-2s0.9-2 2-2 2 0.9 2 2-0.9 2-2 2zm12 12c-1.7 0-3-1.3-3-3s1.3-3 3-3 3 1.3 3 3-1.3 3-3 3z"/></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-accent-purple transition duration-200" aria-label="LinkedIn">
+                            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.53 0.5 0.09 0.68-0.22 0.68-0.5V19c-3.44 0.75-4.18-1.66-4.18-1.66-0.57-1.45-1.4-1.83-1.4-1.83-1.14-0.78 0.08-0.76 0.08-0.76 1.26 0.09 1.92 1.29 1.92 1.29 1.12 1.93 2.94 1.38 3.65 1.06 0.1-0.82 0.43-1.38 0.79-1.7c-2.78-0.31-5.68-1.39-5.68-6.19 0-1.37 0.49-2.49 1.3-3.37-0.13-0.31-0.56-1.59 0.13-3.32 0 0 1.04-0.34 3.4 1.28 0.99-0.28 2.05-0.42 3.12-0.42 1.07 0 2.13 0.14 3.12 0.42 2.36-1.62 3.4-1.28 3.4-1.28 0.69 1.73 0.26 3.01 0.13 3.32 0.81 0.88 1.3 2 1.3 3.37 0 4.81-2.91 5.88-5.7 6.18 0.44 0.38 0.83 1.15 0.83 2.32v3.38c0 0.28 0.18 0.61 0.69 0.53C19.13 20.17 22 16.42 22 12 22 6.48 17.52 2 12 2z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-sm text-gray-500 mt-8 pt-6 border-t border-gray-700">
+                A Premier Engineering & Technology University.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Routing and Mobile Menu -->
+    <script>
+        // --- Router Logic ---
+
+        /**
+         * Hides all content pages and shows only the one matching the provided ID.
+         * @param {string} pageId The ID of the page div to show (e.g., 'page-home').
+         */
+        function showPage(pageId) {
+            // 1. Hide all pages
+            const allPages = document.querySelectorAll('.content-page');
+            allPages.forEach(page => {
+                page.style.display = 'none';
+            });
+
+            // 2. Show the requested page
+            const pageElement = document.getElementById(pageId);
+            if (pageElement) {
+                pageElement.style.display = 'block';
+            } else {
+                // 3. Default to home page if hash is invalid or missing
+                document.getElementById('page-home').style.display = 'block';
+                // Update hash without triggering another hashchange event listener
+                if (window.location.hash !== '#page-home') {
+                     window.history.replaceState(null, null, '#page-home');
+                }
+            }
+            window.scrollTo(0, 0); // Scroll to top on page change
+        }
+
+        // Handler for initial load and hash changes
+        function handleNavigation() {
+            let hash = window.location.hash.substring(1); // Remove '#'
+            if (!hash) {
+                hash = 'page-home'; // Default page ID
+            }
+            showPage(hash);
+            
+            // Close mobile menu if it's open after navigating
+            const menu = document.getElementById('mobile-menu');
+            const button = document.getElementById('mobile-menu-button');
+            if (button.getAttribute('aria-expanded') === 'true') {
+                 // Use a small delay to allow scroll to start before collapse
+                setTimeout(() => toggleMobileMenu(false), 100);
+            }
+        }
+        
+        // Listen for browser back/forward and initial page load
+        window.addEventListener('hashchange', handleNavigation);
+        document.addEventListener('DOMContentLoaded', handleNavigation);
+
+
+        // --- Mobile Menu Toggle Logic ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        const toggleMobileMenu = (forceState) => {
+            const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true' || false;
+            const newState = forceState !== undefined ? forceState : !isExpanded;
+
+            mobileMenuButton.setAttribute('aria-expanded', newState);
+            if (!newState) {
+                mobileMenu.style.maxHeight = '0';
+                mobileMenu.style.paddingTop = '0';
+                mobileMenu.style.paddingBottom = '0';
+            } else {
+                // Set max-height to the scroll height to allow the transition to work
+                // Re-calculating height just before showing ensures it's correct
+                mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px'; 
+                mobileMenu.style.paddingTop = '8px';
+                mobileMenu.style.paddingBottom = '12px';
+            }
+        };
+
+        mobileMenuButton.addEventListener('click', () => toggleMobileMenu());
+
+        // Set initial state for transition
+        mobileMenu.style.transition = 'max-height 0.3s ease-in-out, padding 0.3s ease-in-out';
+    </script>
+
+</body>
+</html>
